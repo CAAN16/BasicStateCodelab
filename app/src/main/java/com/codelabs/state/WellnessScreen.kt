@@ -14,10 +14,16 @@
  * limitations under the License.
  */
 package com.codelabs.state
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
 fun WellnessScreen(modifier: Modifier = Modifier) {
-    StatefulCounter(modifier)
+    Column(modifier = modifier) {
+        StatefulCounter()
+
+        val list = rememberWellnessTasks()
+        WellnessTasksList(list = list, onCloseTask = { task -> list.remove(task) })
+    }
 }
